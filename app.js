@@ -7,6 +7,19 @@ app.use(express.json())
 
 const PORT = 3000;
 
+// getting-started.js
+const mongoose = require('mongoose');
+
+main()
+.then(() => console.log("DB connected..."))
+.catch(err => console.log(err));
+
+async function main() {
+  await mongoose.connect("mongodb+srv://bipindevb_db_user:hcjSJFdhzDdKGUvl@cluster0.awwn0ns.mongodb.net/courseDB");
+
+  // use `await mongoose.connect('mongodb://user:password@127.0.0.1:27017/test');` if your database has auth enabled
+}
+
 // localhost:3000/courses
 //courses - courseRouter
 
